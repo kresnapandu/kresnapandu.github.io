@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240">
+<defs>
+<linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9f2a8"/><stop offset="1" stop-color="#6fbf5a"/></linearGradient>
+<linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#5aa6d6"/></linearGradient>
+<linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a22"/><stop offset="1" stop-color="#0d1410"/></linearGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e9ffd9"/></marker>
+</defs>
+<ellipse cx="130" cy="222" rx="104" ry="9" fill="#000" opacity=".35"/>
+<!-- arrows -->
+<path d="M96 64 C118 30 142 30 164 64" fill="none" stroke="#e9ffd9" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M164 96 C142 128 118 128 96 96" fill="none" stroke="#e9ffd9" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)" opacity=".75"/>
+<!-- robot left -->
+<g>
+<line x1="58" y1="76" x2="58" y2="60" stroke="#6fbf5a" stroke-width="4"/><circle cx="58" cy="57" r="6" fill="#d7ff9e"/>
+<rect x="22" y="76" width="72" height="58" rx="18" fill="url(#b1)"/>
+<rect x="32" y="88" width="52" height="32" rx="11" fill="url(#sc)"/>
+<circle cx="47" cy="104" r="5" fill="#d7ff9e"/><circle cx="69" cy="104" r="5" fill="#d7ff9e"/>
+<rect x="30" y="140" width="56" height="62" rx="16" fill="url(#b1)"/>
+<rect x="44" y="154" width="28" height="18" rx="5" fill="#0d1410" opacity=".55"/>
+<circle cx="52" cy="163" r="3" fill="#d7ff9e"/><circle cx="64" cy="163" r="3" fill="#86d36a"/>
+<rect x="36" y="200" width="16" height="18" rx="5" fill="#4f9a40"/><rect x="64" y="200" width="16" height="18" rx="5" fill="#4f9a40"/>
+</g>
+<!-- robot right -->
+<g>
+<line x1="202" y1="76" x2="202" y2="60" stroke="#5aa6d6" stroke-width="4"/><circle cx="202" cy="57" r="6" fill="#c7ecff"/>
+<rect x="166" y="76" width="72" height="58" rx="18" fill="url(#b2)"/>
+<rect x="176" y="88" width="52" height="32" rx="11" fill="url(#sc)"/>
+<rect x="186" y="101" width="12" height="6" rx="3" fill="#c7ecff"/><rect x="206" y="101" width="12" height="6" rx="3" fill="#c7ecff"/>
+<rect x="174" y="140" width="56" height="62" rx="16" fill="url(#b2)"/>
+<rect x="188" y="154" width="28" height="18" rx="5" fill="#0d1410" opacity=".55"/>
+<circle cx="196" cy="163" r="3" fill="#c7ecff"/><circle cx="208" cy="163" r="3" fill="#7cc4ee"/>
+<rect x="180" y="200" width="16" height="18" rx="5" fill="#3f86b5"/><rect x="208" y="200" width="16" height="18" rx="5" fill="#3f86b5"/>
+</g>
+<!-- bubble -->
+<rect x="108" y="150" width="44" height="26" rx="13" fill="#e9ffd9" opacity=".92"/>
+<circle cx="120" cy="163" r="3" fill="#2a3d2f"/><circle cx="130" cy="163" r="3" fill="#2a3d2f"/><circle cx="140" cy="163" r="3" fill="#2a3d2f"/>
+</svg>

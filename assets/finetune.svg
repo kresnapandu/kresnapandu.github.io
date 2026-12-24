@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240">
+<defs>
+<linearGradient id="bb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfff6"/><stop offset="1" stop-color="#cfe6c2"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6f59f"/><stop offset="1" stop-color="#5fae48"/></linearGradient>
+</defs>
+<ellipse cx="128" cy="222" rx="96" ry="9" fill="#000" opacity=".35"/>
+<path d="M36 40 H196 a20 20 0 0 1 20 20 V140 a20 20 0 0 1 -20 20 H96 L62 190 V160 H36 a20 20 0 0 1 -20 -20 V60 a20 20 0 0 1 20 -20Z" fill="url(#bb)"/>
+<clipPath id="f"><rect x="38" y="62" width="56" height="40" rx="8"/></clipPath>
+<g clip-path="url(#f)"><rect x="38" y="62" width="56" height="20" fill="#e3342f"/><rect x="38" y="82" width="56" height="20" fill="#fff"/></g>
+<rect x="38" y="62" width="56" height="40" rx="8" fill="none" stroke="#c9d8c0" stroke-width="2"/>
+<text x="108" y="94" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#2d4a2b">Halo!</text>
+<rect x="40" y="118" width="128" height="8" rx="4" fill="#9bb98c"/>
+<rect x="40" y="134" width="92" height="8" rx="4" fill="#9bb98c"/>
+<!-- gear -->
+<g transform="translate(196 168)">
+<g fill="url(#gr)"><circle r="30"/>
+<g id="tooth"><rect x="-7" y="-42" width="14" height="16" rx="3"/></g>
+<use href="#tooth" transform="rotate(45)"/><use href="#tooth" transform="rotate(90)"/><use href="#tooth" transform="rotate(135)"/><use href="#tooth" transform="rotate(180)"/><use href="#tooth" transform="rotate(225)"/><use href="#tooth" transform="rotate(270)"/><use href="#tooth" transform="rotate(315)"/></g>
+<circle r="12" fill="#1b2a1e"/>
+</g>
+</svg>

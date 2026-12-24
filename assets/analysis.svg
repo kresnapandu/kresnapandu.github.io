@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6f59f"/><stop offset="1" stop-color="#4f9a40"/></linearGradient>
+<linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd68a"/><stop offset="1" stop-color="#d48a2c"/></linearGradient>
+<linearGradient id="pn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3f31"/><stop offset="1" stop-color="#16221a"/></linearGradient>
+</defs>
+<ellipse cx="130" cy="222" rx="100" ry="9" fill="#000" opacity=".35"/>
+<rect x="26" y="40" width="208" height="164" rx="18" fill="url(#pn)" stroke="#4c6a55" stroke-width="2"/>
+<g stroke="#4c6a55" stroke-width="1" opacity=".6"><line x1="44" y1="80" x2="216" y2="80"/><line x1="44" y1="120" x2="216" y2="120"/><line x1="44" y1="160" x2="216" y2="160"/></g>
+<rect x="52" y="128" width="26" height="60" rx="6" fill="url(#b)"/>
+<rect x="90" y="100" width="26" height="88" rx="6" fill="url(#b)"/>
+<rect x="128" y="116" width="26" height="72" rx="6" fill="url(#b)"/>
+<rect x="166" y="70" width="26" height="118" rx="6" fill="url(#b2)"/>
+<!-- sparkles -->
+<path d="M206 14 L212 32 L230 38 L212 44 L206 62 L200 44 L182 38 L200 32Z" fill="#fff4c8"/>
+<path d="M232 70 L235 79 L244 82 L235 85 L232 94 L229 85 L220 82 L229 79Z" fill="#e9ffd9"/>
+<rect x="44" y="52" width="70" height="14" rx="7" fill="#e9ffd9" opacity=".85"/>
+<text x="52" y="63" font-family="monospace" font-size="10" font-weight="700" fill="#1b2a1e">ask(df)</text>
+</svg>
