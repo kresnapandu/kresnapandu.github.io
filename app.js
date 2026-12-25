@@ -474,7 +474,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 // ---- Tabs -----------------------------------------------------------------
 
-const TABS = ["projects", "open-source", "experience", "skills"];
+const TABS = ["projects", "experience", "skills", "open-source"];
 const buttons = [...document.querySelectorAll("[data-tab]")];
 const indicator = document.querySelector(".tab-indicator");
 

@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=31" />
-  <link rel="stylesheet" href="theme-light.css?v=31" />
+  <link rel="stylesheet" href="styles.css?v=32" />
+  <link rel="stylesheet" href="theme-light.css?v=32" />
   <meta name="theme-color" content="#0c120e" />
   <script>
     // Set the theme before first paint: saved choice, else the system setting.
@@ -53,9 +53,9 @@
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#projects" data-tab-link="projects">Projects</a>
-      <a href="#open-source" data-tab-link="open-source">GitHub<span class="nav-long"> activity</span></a>
       <a href="#experience" data-tab-link="experience">Experience</a>
       <a href="#skills" data-tab-link="skills">Skills</a>
+      <a href="#open-source" data-tab-link="open-source">GitHub<span class="nav-long"> activity</span></a>
     </nav>
     <div class="nav-actions">
       <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Toggle dark / light">
@@ -104,9 +104,9 @@
     <div class="tabs-wrap" id="work">
       <div class="tabs" role="tablist" aria-label="Portfolio">
         <button role="tab" id="tab-projects" aria-controls="projects" data-tab="projects">Projects</button>
-        <button role="tab" id="tab-open-source" aria-controls="open-source" data-tab="open-source">GitHub activity</button>
         <button role="tab" id="tab-experience" aria-controls="experience" data-tab="experience">Experience</button>
         <button role="tab" id="tab-skills" aria-controls="skills" data-tab="skills">Skills</button>
+        <button role="tab" id="tab-open-source" aria-controls="open-source" data-tab="open-source">GitHub activity</button>
         <span class="tab-indicator" aria-hidden="true"></span>
       </div>
     </div>
@@ -118,6 +118,18 @@
       <div id="featured" class="featured"></div>
       <h2 class="section-title"><span>More projects</span></h2>
       <div id="grid" class="grid"></div>
+    </section>
+
+    <section class="panel" id="experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
+      <h2 class="section-title"><span>Experience</span></h2>
+      <ol id="timeline" class="timeline"></ol>
+      <h2 class="section-title"><span>Education & awards</span></h2>
+      <div id="education" class="edu-grid"></div>
+    </section>
+
+    <section class="panel" id="skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
+      <h2 class="section-title"><span>Skills</span></h2>
+      <div id="skill-groups" class="skill-groups"></div>
     </section>
 
     <section class="panel oss" id="open-source" role="tabpanel" aria-labelledby="tab-open-source" hidden>
@@ -237,18 +249,6 @@
       <p class="oss-note">Public GitHub activity from the 12 months to 25 December 2026.</p>
     </section>
 
-    <section class="panel" id="experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
-      <h2 class="section-title"><span>Experience</span></h2>
-      <ol id="timeline" class="timeline"></ol>
-      <h2 class="section-title"><span>Education & awards</span></h2>
-      <div id="education" class="edu-grid"></div>
-    </section>
-
-    <section class="panel" id="skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
-      <h2 class="section-title"><span>Skills</span></h2>
-      <div id="skill-groups" class="skill-groups"></div>
-    </section>
-
     <!-- CONTACT -->
     <section class="contact glass" id="contact">
       <img src="assets/hero-bonsai.svg" alt="" class="contact-art" />
@@ -277,9 +277,9 @@
     <div class="foot-col">
       <h3>Navigate</h3>
       <a href="#projects" data-tab-link="projects">Projects</a>
-      <a href="#open-source" data-tab-link="open-source">GitHub<span class="nav-long"> activity</span></a>
       <a href="#experience" data-tab-link="experience">Experience</a>
       <a href="#skills" data-tab-link="skills">Skills</a>
+      <a href="#open-source" data-tab-link="open-source">GitHub<span class="nav-long"> activity</span></a>
     </div>
     <div class="foot-col">
       <h3>Elsewhere</h3>
@@ -291,7 +291,7 @@
     <p class="copy">© <span id="year"></span> Kresna Pandu</p>
   </footer>
 
-  <script src="app.js?v=31"></script>
-  <script src="charts.js?v=31"></script>
+  <script src="app.js?v=32"></script>
+  <script src="charts.js?v=32"></script>
 </body>
 </html>
