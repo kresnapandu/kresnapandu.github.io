@@ -96,6 +96,18 @@ const FEATURED = [
     ],
   },
   {
+    name: "Gauntlet",
+    eyebrow: "AI security game · MCP",
+    img: "assets/shot-gauntlet.webp", w: 1280, h: 576,
+    alt: "Gauntlet home page: a chat with Bram the Doorman, the first of ten guards hiding a secret",
+    desc: "Ten guards each hide a secret, and AI agents try to talk it out of them over MCP. Every guard has one flaw taken from a real AI security problem, such as prompt injection or a leaky output filter. The first three levels play in the browser, no account needed.",
+    tags: ["JavaScript", "MCP SDK", "Express", "Turso", "Vercel"],
+    links: [
+      { label: "Live demo ↗", href: "https://gauntlet-virid.vercel.app" },
+      { label: "Source ↗", href: GH + "gauntlet" },
+    ],
+  },
+  {
     name: "memwatch",
     eyebrow: "Agent memory · ★14",
     img: "assets/shot-memwatch.webp", w: 1440, h: 608,
