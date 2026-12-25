@@ -474,7 +474,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 // ---- Tabs -----------------------------------------------------------------
 
-const TABS = ["projects", "experience", "skills"];
+const TABS = ["projects", "open-source", "experience", "skills"];
 const buttons = [...document.querySelectorAll("[data-tab]")];
 const indicator = document.querySelector(".tab-indicator");
 
@@ -537,3 +537,21 @@ toggle.addEventListener("click", () => {
   syncToggle();
 });
 syncToggle();
+
+// ---- Open-source activity -------------------------------------------------
+
+// Refresh the Open / Merged / Fixed labels from GitHub. If the request fails, the labels above stay.
+(async () => {
+  try {
+    const r = await fetch("https://api.github.com/search/issues?per_page=100&q=author:kresnapandu+is:public");
+    if (!r.ok) return;
+    for (const it of (await r.json()).items) {
+      const key = it.repository_url.split("/repos/")[1] + "/" + it.number;
+      const el = document.querySelector(`#open-source [data-item="${key}"]`);
+      if (!el) continue;
+      const s = it.state === "open" ? "open" : it.pull_request ? (it.pull_request.merged_at ? "merged" : "closed") : it.state_reason === "completed" ? "fixed" : "closed";
+      el.dataset.state = s;
+      el.textContent = s[0].toUpperCase() + s.slice(1);
+    }
+  } catch {}
+})();

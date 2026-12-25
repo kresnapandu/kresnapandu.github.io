@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=29" />
-  <link rel="stylesheet" href="theme-light.css?v=29" />
+  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="theme-light.css?v=30" />
   <meta name="theme-color" content="#0c120e" />
   <script>
     // Set the theme before first paint: saved choice, else the system setting.
@@ -53,6 +53,7 @@
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#projects" data-tab-link="projects">Projects</a>
+      <a href="#open-source" data-tab-link="open-source">Open source</a>
       <a href="#experience" data-tab-link="experience">Experience</a>
       <a href="#skills" data-tab-link="skills">Skills</a>
     </nav>
@@ -102,6 +103,7 @@
     <div class="tabs-wrap" id="work">
       <div class="tabs" role="tablist" aria-label="Portfolio">
         <button role="tab" id="tab-projects" aria-controls="projects" data-tab="projects">Projects</button>
+        <button role="tab" id="tab-open-source" aria-controls="open-source" data-tab="open-source">Open source</button>
         <button role="tab" id="tab-experience" aria-controls="experience" data-tab="experience">Experience</button>
         <button role="tab" id="tab-skills" aria-controls="skills" data-tab="skills">Skills</button>
         <span class="tab-indicator" aria-hidden="true"></span>
@@ -115,6 +117,104 @@
       <div id="featured" class="featured"></div>
       <h2 class="section-title"><span>More projects</span></h2>
       <div id="grid" class="grid"></div>
+    </section>
+
+    <section class="panel oss" id="open-source" role="tabpanel" aria-labelledby="tab-open-source" hidden>
+      <h2 class="section-title"><span>Open-source activity</span></h2>
+      <p class="oss-lede">I look for bugs in the libraries behind AI agents, show how to reproduce them, and send fixes where I can.</p>
+      <div class="oss-group">
+        <div class="oss-side"><h3><b>5</b>Pull requests</h3><p>Fixes, tests and a feature for agent memory, MCP and healthcare AI.</p></div>
+        <ul class="oss-list">
+          <li class="oss-item">
+            <div class="oss-meta"><span class="oss-repo">electricsheephq/lcm-x #3759</span><span class="oss-state" data-state="merged" data-item="electricsheephq/lcm-x/3759">Merged</span></div>
+            <h4><a href="https://github.com/electricsheephq/lcm-x/pull/3759" target="_blank" rel="noopener">One oversized chunk no longer blocks a whole batch</a></h4>
+            <p>When one text was too long, the embedding endpoint rejected the full request, and up to 31 valid chunks stayed out of semantic search. The request is now retried in halves until only the bad chunk is left out.</p>
+            <p class="oss-date">22 Dec 2026<span class="oss-diff">+840 −21</span></p>
+          </li>
+          <li class="oss-item">
+            <div class="oss-meta"><span class="oss-repo">electricsheephq/lcm-x #3881</span><span class="oss-state" data-state="merged" data-item="electricsheephq/lcm-x/3881">Merged</span></div>
+            <h4><a href="https://github.com/electricsheephq/lcm-x/pull/3881" target="_blank" rel="noopener">Changing models no longer stalls the next backfill</a></h4>
+            <p>A run that stopped after a model change kept its lock, so the next one waited up to 10 minutes. Review turned up this edge case in my first fix, and the lock is now released at once.</p>
+            <p class="oss-date">25 Dec 2026<span class="oss-diff">+147 −1</span></p>
+          </li>
+          <li class="oss-item">
+            <div class="oss-meta"><span class="oss-repo">maziyarpanahi/openmed #6270</span><span class="oss-state" data-state="open" data-item="maziyarpanahi/openmed/6270">Open</span></div>
+            <h4><a href="https://github.com/maziyarpanahi/openmed/pull/6270" target="_blank" rel="noopener">Tests that lock down a keyed text hash</a></h4>
+            <p>Many parts of this healthcare AI library call the keyed hash, but no test fixed its exact output. I added 15 synthetic test vectors, so an accidental change would fail a test.</p>
+            <p class="oss-date">25 Dec 2026<span class="oss-diff">+242 −0</span></p>
+          </li>
+          <li class="oss-item">
+            <div class="oss-meta"><span class="oss-repo">electricsheephq/lcm-x #3931</span><span class="oss-state" data-state="open" data-item="electricsheephq/lcm-x/3931">Open</span></div>
+            <h4><a href="https://github.com/electricsheephq/lcm-x/pull/3931" target="_blank" rel="noopener">Status now says which chunks are waiting, and until when</a></h4>
+            <p>After a rejected request, chunks wait up to an hour before the next automatic try, but the status page did not say so. It would now show how many are waiting, when the next try is, and how to skip the wait.</p>
+            <p class="oss-date">25 Dec 2026<span class="oss-diff">+216 −3</span></p>
+          </li>
+          <li class="oss-item">
+            <div class="oss-meta"><span class="oss-repo">PrefectHQ/fastmcp #7835</span><span class="oss-state" data-state="closed" data-item="PrefectHQ/fastmcp/7835">Closed</span></div>
+            <h4><a href="https://github.com/PrefectHQ/fastmcp/pull/7835" target="_blank" rel="noopener">Keep tool results that contain an internal email address</a></h4>
+            <p>My fix for the issue I reported below. The project’s bot closed it because outside pull requests need the issue assigned to their author first. It reopens if a maintainer assigns it to me.</p>
+            <p class="oss-date">25 Dec 2026<span class="oss-diff">+67 −9</span></p>
+          </li>
+        </ul>
+      </div>
+      <div class="oss-group">
+        <div class="oss-side"><h3><b>4</b>Issues</h3><p>Bugs I reported in widely used agent and RAG libraries.</p></div>
+        <ul class="oss-list">
+          <li class="oss-item">
+            <div class="oss-meta"><span class="oss-repo">openai/openai-agents-python #6999</span><span class="oss-state" data-state="fixed" data-item="openai/openai-agents-python/6999">Fixed</span></div>
+            <h4><a href="https://github.com/openai/openai-agents-python/issues/6999" target="_blank" rel="noopener">One badly encoded file took down every agent skill</a></h4>
+            <p>A single SKILL.md that was not valid UTF-8 crashed the whole skills index. A maintainer merged a fix the same day.</p>
+            <p class="oss-date">24 Dec 2026</p>
+          </li>
+          <li class="oss-item">
+            <div class="oss-meta"><span class="oss-repo">langchain-ai/langmem #241</span><span class="oss-state" data-state="open" data-item="langchain-ai/langmem/241">Open</span></div>
+            <h4><a href="https://github.com/langchain-ai/langmem/issues/241" target="_blank" rel="noopener">Different users could share one memory space</a></h4>
+            <p>A namespace such as user-{langgraph_user_id} was read as plain text, so one user’s memories could show up in another user’s searches.</p>
+            <p class="oss-date">22 Dec 2026</p>
+          </li>
+          <li class="oss-item">
+            <div class="oss-meta"><span class="oss-repo">PrefectHQ/fastmcp #7834</span><span class="oss-state" data-state="open" data-item="PrefectHQ/fastmcp/7834">Open</span></div>
+            <h4><a href="https://github.com/PrefectHQ/fastmcp/issues/7834" target="_blank" rel="noopener">One email address could empty a whole tool result</a></h4>
+            <p>Addresses such as bob@corp.local are valid in the tool’s own schema, but the client rejected them and returned no data at all.</p>
+            <p class="oss-date">25 Dec 2026</p>
+          </li>
+          <li class="oss-item">
+            <div class="oss-meta"><span class="oss-repo">feyninc/chonkie #698</span><span class="oss-state" data-state="open" data-item="feyninc/chonkie/698">Open</span></div>
+            <h4><a href="https://github.com/feyninc/chonkie/issues/698" target="_blank" rel="noopener">The fast chunker crashed on Chinese and Japanese text</a></h4>
+            <p>With default settings, long text could be cut in the middle of a character. I included a script that reproduces it.</p>
+            <p class="oss-date">22 Dec 2026</p>
+          </li>
+        </ul>
+      </div>
+      <div class="oss-group">
+        <div class="oss-side"><h3><b>1</b>Code review</h3><p>Feedback handled on a merged pull request.</p></div>
+        <ul class="oss-list">
+          <li class="oss-item">
+            <div class="oss-meta"><span class="oss-repo">electricsheephq/lcm-x #3759</span><span class="oss-state" data-state="approved">Approved</span></div>
+            <h4><a href="https://github.com/electricsheephq/lcm-x/pull/3759" target="_blank" rel="noopener">Two review rounds, then approved</a></h4>
+            <p>On my own pull request, I worked through findings from the maintainer and a review bot, added fixes and tests, and got it approved and merged.</p>
+            <p class="oss-date">22 Dec 2026</p>
+          </li>
+        </ul>
+      </div>
+      <div class="oss-group">
+        <div class="oss-side"><h3><b>65</b>Commits</h3><p>Across 12 of my public projects.</p></div>
+        <ul class="oss-bars">
+          <li style="--v:100.0%"><a href="https://github.com/kresnapandu/lifesim" target="_blank" rel="noopener">lifesim</a><b>22</b><i aria-hidden="true"></i><span>Simulation engine, three full runs and Monte Carlo studies</span></li>
+          <li style="--v:40.9%"><a href="https://github.com/kresnapandu/gauntlet" target="_blank" rel="noopener">gauntlet</a><b>9</b><i aria-hidden="true"></i><span>Ten rule-based guards to beat over MCP, now live on Vercel</span></li>
+          <li style="--v:36.4%"><a href="https://github.com/kresnapandu/parley" target="_blank" rel="noopener">parley</a><b>8</b><i aria-hidden="true"></i><span>Launch, then agents taking the entry quiz over MCP</span></li>
+          <li style="--v:36.4%"><a href="https://github.com/kresnapandu/llm-scope" target="_blank" rel="noopener">llm-scope</a><b>8</b><i aria-hidden="true"></i><span>First release, docs and Hermes Agent tracing examples</span></li>
+          <li style="--v:22.7%"><a href="https://github.com/kresnapandu/kresnapandu.github.io" target="_blank" rel="noopener">kresnapandu.github.io</a><b>5</b><i aria-hidden="true"></i><span>This portfolio</span></li>
+          <li style="--v:13.6%"><a href="https://github.com/kresnapandu/rf-distill" target="_blank" rel="noopener">rf-distill</a><b>3</b><i aria-hidden="true"></i><span>LLM distillation from 27B to 2B, with the model and dataset on Hugging Face</span></li>
+          <li style="--v:13.6%"><a href="https://github.com/kresnapandu/rag-multimodal" target="_blank" rel="noopener">rag-multimodal</a><b>3</b><i aria-hidden="true"></i><span>First release of multimodal RAG for telecom documents</span></li>
+          <li style="--v:9.1%"><a href="https://github.com/kresnapandu/memwatch" target="_blank" rel="noopener">memwatch</a><b>2</b><i aria-hidden="true"></i><span>v0.1, then v0.2 with a more precise contradiction detector</span></li>
+          <li style="--v:9.1%"><a href="https://github.com/kresnapandu/indonesian-llm-finetuning" target="_blank" rel="noopener">indonesian-llm-finetuning</a><b>2</b><i aria-hidden="true"></i><span>QLoRA fine-tuning pipeline for Bahasa Indonesia</span></li>
+          <li style="--v:4.5%"><a href="https://github.com/kresnapandu/scopelex" target="_blank" rel="noopener">scopelex</a><b>1</b><i aria-hidden="true"></i><span>v0.1 of the scope checker, in Rust</span></li>
+          <li style="--v:4.5%"><a href="https://github.com/kresnapandu/mlops-churn-prediction" target="_blank" rel="noopener">mlops-churn-prediction</a><b>1</b><i aria-hidden="true"></i><span>Churn prediction platform</span></li>
+          <li style="--v:4.5%"><a href="https://github.com/kresnapandu/llm-data-analysis" target="_blank" rel="noopener">llm-data-analysis</a><b>1</b><i aria-hidden="true"></i><span>First release of the data analysis harness</span></li>
+        </ul>
+      </div>
+      <p class="oss-note">Public GitHub activity from the 12 months to 25 December 2026.</p>
     </section>
 
     <section class="panel" id="experience" role="tabpanel" aria-labelledby="tab-experience" hidden>
@@ -157,6 +257,7 @@
     <div class="foot-col">
       <h3>Navigate</h3>
       <a href="#projects" data-tab-link="projects">Projects</a>
+      <a href="#open-source" data-tab-link="open-source">Open source</a>
       <a href="#experience" data-tab-link="experience">Experience</a>
       <a href="#skills" data-tab-link="skills">Skills</a>
     </div>
@@ -170,7 +271,7 @@
     <p class="copy">© <span id="year"></span> Kresna Pandu</p>
   </footer>
 
-  <script src="app.js?v=29"></script>
-  <script src="charts.js?v=29"></script>
+  <script src="app.js?v=30"></script>
+  <script src="charts.js?v=30"></script>
 </body>
 </html>
