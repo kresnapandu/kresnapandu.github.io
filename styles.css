@@ -462,3 +462,12 @@ h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
   .oss-side h3 b { font-size: 3.4rem; margin: 0; }
   .oss-lede { margin-bottom: 36px; }
 }
+.oss-chart { max-width: 560px; margin: -20px auto 48px; text-align: center; }
+.oss-chart svg { display: block; width: 100%; height: auto; }
+.oss-chart .ring { fill: none; stroke: var(--muted); stroke-opacity: .4; }
+.oss-chart .area { fill: var(--accent); fill-opacity: .35; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.oss-chart circle { fill: var(--bg); stroke: var(--accent); stroke-width: 3; }
+.oss-chart text { fill: var(--muted); font: 600 17px var(--body); }
+.oss-chart .num { fill: var(--ink); font: 700 24px var(--body); }
+.oss-chart figcaption { color: var(--muted); font-size: .86rem; }
+@media (max-width: 680px) { .nav-long { display: none; } .footer .nav-long { display: inline; } }
