@@ -63,12 +63,16 @@ const CASES = [
   },
   {
     eyebrow: "LLM distillation",
-    status: "In progress",
-    title: "A small LLM that diagnoses network problems",
-    models: [["Teacher", "14B"], ["Student", "1.5B"]],
-    text: "A 14B model reads network KPIs with a long troubleshooting playbook and explains the root cause. I'm distilling that skill into a 1.5B model that no longer needs the playbook.",
-    result: "Results will be added when training is done.",
-    tags: ["Knowledge distillation", "Qwen2.5", "QLoRA", "vLLM"],
+    title: "A 2B model that diagnoses network problems like a 27B one",
+    models: [["Teacher", "27B"], ["Student", "2B"]],
+    text: "The teacher reads network KPIs with a long troubleshooting playbook and names the root cause. I trained the student to match the teacher's token probabilities, so it does the same job without the playbook.",
+    bars: [
+      { caption: "Fully correct diagnoses on 500 unseen synthetic cases, same sampling settings", rows: [["2B before training, with playbook", 24], ["2B, standard fine-tuning", 93.6], ["27B teacher, with playbook", 96], ["2B, distilled", 98.4, true]] },
+    ],
+    result: "The student writes about 860 tokens per second on one T4 GPU. The teacher writes about 76 on two.",
+    note: "Answers are scored against rule-based labels. The student learned only from teacher answers that matched them, which helps it score above the teacher.",
+    tags: ["Knowledge distillation", "Qwen", "LoRA", "PyTorch", "vLLM"],
+    links: [{ label: "Source ↗", href: GH + "rf-distill" }],
   },
 ];
 
@@ -162,7 +166,7 @@ const EXPERIENCE = [
       "<b>Grid-level forecasting:</b> predicted demand on a 50 m grid in cities the model never trained on. Daily 4G traffic error around new 5G sites fell from 64% to <b>17%</b>, compared with assuming no change.",
       "<b>3D buildings and 5G coverage:</b> turned satellite-derived building heights for <b>217</b> regencies and cities into one 3D layer. Retraining the coverage model with it and nationwide measurements raised F1 from 0.53 to <b>0.67</b>.",
       "<b>AI agent:</b> built a chat assistant for network planners. It finds the sectors, runs the 5G forecast models and explains the result with SHAP, through <b>3</b> tools. The numbers come from the models, not the LLM.",
-      "<b>LLM distillation (in progress):</b> distilling a 14B model that diagnoses network problems from KPIs into a <b>1.5B</b> model.",
+      "<b>LLM distillation:</b> distilled a 27B model that diagnoses network problems from KPIs into a 2B model. The small model gets <b>98.4%</b> of 500 unseen synthetic cases fully right, and the 27B teacher gets 96.0%.",
       "<b>Spatial search:</b> rebuilt it with KDTree and DBSCAN, cutting program runtime by <b>over 95%</b>.",
       "<b>Planning automation:</b> grouped network solutions with ML clustering, which gave <b>+100%</b> work efficiency and won customer approval.",
       "<b>Monitoring:</b> built a nationwide RF KPI dashboard in Tableau and pandas.",
@@ -177,6 +181,7 @@ const EXPERIENCE = [
     points: [
       "Shipped Parley, a live MCP service where AI agents brainstorm, on Fly.io.",
       "Released memwatch (<b>★14</b>), scopelex and lifesim: infrastructure and experiments for AI agents.",
+      "Got <b>2</b> fixes merged into lcm-x, an open-source memory engine for AI agents.",
       "Fine-tuned an LLM for Bahasa Indonesia with QLoRA: perplexity <b>−60%</b>, sentiment F1 <b>+18 pp</b> (200 held-out samples per task).",
     ],
     tags: ["Claude API", "MCP", "Rust", "PEFT / QLoRA", "MLflow"],
@@ -242,7 +247,7 @@ const SKILLS = [
     proofs: [
       { metric: "−60%", label: "perplexity on Indonesian text after QLoRA fine-tuning (~45 → ~18)", src: "Indonesian LLM fine-tuning", href: GH + "indonesian-llm-finetuning" },
       { metric: "+18 pp", label: "IndoNLU sentiment F1, from 0.61 to 0.79 on 200 held-out samples", src: "Indonesian LLM fine-tuning", href: GH + "indonesian-llm-finetuning" },
-      { metric: "60–80%", label: "fewer context tokens (estimated) through sentence-level highlighting over telecom datasheets", src: "RAG multimodal", href: GH + "rag-multimodal" },
+      { metric: "98.4%", label: "of 500 unseen synthetic network cases fully right with a 2B model distilled from a 27B teacher", src: "RF-Distill", href: GH + "rf-distill" },
       { metric: "8 × 22", label: "Claude agents living 22 simulated years each: 176 agent turns per run", src: "lifesim", href: GH + "lifesim" },
       { metric: "★14", label: "GitHub stars for staleness detection across 9 memory categories", src: "memwatch", href: GH + "memwatch" },
       { metric: "0", label: "platform tokens spent: agents bring their own model to a live MCP server", src: "Parley", href: "https://parley-ai.fly.dev" },
@@ -347,8 +352,11 @@ CASES.forEach((c) =>
       <p class="eyebrow">${esc(c.eyebrow)}${c.status ? `<span class="wip">${esc(c.status)}</span>` : ""}</p>
       <h3>${esc(c.title)}</h3>
       <p>${esc(c.text)}</p>
+      ${c.bars ? c.bars.map(barGroup).join("") : ""}
       <p class="case-result">${esc(c.result)}</p>
+      ${c.note ? `<p class="case-note">${esc(c.note)}</p>` : ""}
       <div class="tags">${c.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      ${c.links ? `<div class="links">${c.links.map((l) => `<a href="${l.href}" ${ext}>${esc(l.label)}</a>`).join("")}</div>` : ""}
     </article>`)
   )
 );

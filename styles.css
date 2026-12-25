@@ -214,13 +214,16 @@ h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
 .section-title span::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 64px; height: 3px; border-radius: 3px; background: var(--accent); transform: translateX(-50%); }
 
 /* CASE STUDIES */
-.cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-bottom: 40px; }
+.cases { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-bottom: 40px; }
 .case { display: flex; flex-direction: column; padding: 24px 28px 26px; }
 .eyebrow, .feat .eyebrow { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
 .case h3 { font-family: var(--display); font-size: 1.55rem; line-height: 1.2; margin: 0 0 10px; font-weight: 600; }
 .case > p:not(.eyebrow) { margin: 0 0 14px; color: var(--muted); font-size: .96rem; }
 .case > .case-result { color: var(--ink); font-weight: 600; }
+.case > .case-note { font-size: .84rem; }
+.case > .bars { margin-bottom: 16px; }
 .case .tags { margin: auto 0 0; }
+.case .links { margin-top: 16px; }
 .wip { margin-left: 10px; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor; letter-spacing: .04em; text-transform: none; }
 .case-visual { display: grid; align-items: center; min-height: 236px; margin-bottom: 20px; }
 .case-visual figure { margin: 0; }
