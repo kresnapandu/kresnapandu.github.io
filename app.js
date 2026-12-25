@@ -32,9 +32,27 @@ const DAG = {
   arcs: ["u4>s4", "u4>d4", "u4>p4", "l4>d4", "u5>s5", "u5>d5", "u5>p5", "l5>d5"],
 };
 
-// Work at Huawei. Each case has a `dag`, a `models` pair or an `img`.
+// Work at Huawei, main project first. Each case has a `dag`, a `models` pair or an `img`.
 // Keep raw KPI values, site names and customer data out of this file.
 const CASES = [
+  {
+    eyebrow: "LLM distillation · Main project",
+    title: "A 2B model that diagnoses network problems like a 27B one",
+    text: "Finding why a cell site performs badly takes a large model and a long troubleshooting playbook, which is slow and costly to run. I moved that skill into a model small enough for a single T4 GPU.",
+    models: [["Teacher", "27B"], ["Student", "2B"]],
+    steps: [
+      { name: "Teacher", text: "Qwen3.8-27B reads 4G and 5G KPIs with the full playbook. Only answers that match the rule-based labels are kept for training." },
+      { name: "Distillation", text: "Qwen3.5-2B learns the teacher's token probabilities as well as its final answers. It never sees the playbook." },
+      { name: "Evaluation", text: "Tested on 500 unseen synthetic cases against the teacher and standard fine-tuning. A case counts only if the root cause and every data-quality flag are right." },
+    ],
+    bars: [
+      { caption: "Cases fully correct, same sampling settings", rows: [["2B before training, with playbook", 24], ["2B, standard fine-tuning", 93.6], ["27B teacher, with playbook", 96], ["2B, distilled", 98.4, true]] },
+    ],
+    result: "The student writes about 860 tokens per second on one T4 GPU. The teacher writes about 76 on two.",
+    note: "Training only on teacher answers that matched the labels helps the student score above the teacher.",
+    tags: ["Knowledge distillation", "Qwen", "LoRA", "PyTorch", "vLLM"],
+    links: [{ label: "Source ↗", href: GH + "rf-distill" }],
+  },
   {
     dag: DAG,
     eyebrow: "4G and 5G forecasting · Sector and grid level",
@@ -60,19 +78,6 @@ const CASES = [
     text: "Buildings block 5G signals, but the old building map covered only the Jakarta area. I turned satellite-derived building heights for 217 regencies and cities into one 3D layer, then retrained the coverage model on it with nationwide measurements.",
     result: "F1 for predicting where 5G reaches rose from 0.53 to 0.67 on 174 test sites.",
     tags: ["Rasterio", "Satellite data", "XGBoost", "Radio propagation"],
-  },
-  {
-    eyebrow: "LLM distillation",
-    title: "A 2B model that diagnoses network problems like a 27B one",
-    models: [["Teacher", "27B"], ["Student", "2B"]],
-    text: "The teacher reads network KPIs with a long troubleshooting playbook and names the root cause. I trained the student to match the teacher's token probabilities, so it does the same job without the playbook.",
-    bars: [
-      { caption: "Fully correct diagnoses on 500 unseen synthetic cases, same sampling settings", rows: [["2B before training, with playbook", 24], ["2B, standard fine-tuning", 93.6], ["27B teacher, with playbook", 96], ["2B, distilled", 98.4, true]] },
-    ],
-    result: "The student writes about 860 tokens per second on one T4 GPU. The teacher writes about 76 on two.",
-    note: "Answers are scored against rule-based labels. The student learned only from teacher answers that matched them, which helps it score above the teacher.",
-    tags: ["Knowledge distillation", "Qwen", "LoRA", "PyTorch", "vLLM"],
-    links: [{ label: "Source ↗", href: GH + "rf-distill" }],
   },
 ];
 
@@ -162,16 +167,16 @@ const EXPERIENCE = [
     where: "Strategic Network Planning · Telkomsel account · Jakarta",
     when: "Oct 2023 — Present",
     points: [
+      "<b>LLM distillation:</b> distilled a 27B model that diagnoses network problems from KPIs into a 2B model. The small model gets <b>98.4%</b> of 500 unseen synthetic cases fully right, and the 27B teacher gets 96.0%.",
       "<b>Traffic forecasting:</b> built a DAG of 18 connected steps, 8 of them ML models, that predicts 4G and 5G traffic after a network upgrade. Daily error is <b>22%</b> across 3,381 sectors in cross-validation.",
       "<b>Grid-level forecasting:</b> predicted demand on a 50 m grid in cities the model never trained on. Daily 4G traffic error around new 5G sites fell from 64% to <b>17%</b>, compared with assuming no change.",
       "<b>3D buildings and 5G coverage:</b> turned satellite-derived building heights for <b>217</b> regencies and cities into one 3D layer. Retraining the coverage model with it and nationwide measurements raised F1 from 0.53 to <b>0.67</b>.",
       "<b>AI agent:</b> built a chat assistant for network planners. It finds the sectors, runs the 5G forecast models and explains the result with SHAP, through <b>3</b> tools. The numbers come from the models, not the LLM.",
-      "<b>LLM distillation:</b> distilled a 27B model that diagnoses network problems from KPIs into a 2B model. The small model gets <b>98.4%</b> of 500 unseen synthetic cases fully right, and the 27B teacher gets 96.0%.",
       "<b>Spatial search:</b> rebuilt it with KDTree and DBSCAN, cutting program runtime by <b>over 95%</b>.",
       "<b>Planning automation:</b> grouped network solutions with ML clustering, which gave <b>+100%</b> work efficiency and won customer approval.",
       "<b>Monitoring:</b> built a nationwide RF KPI dashboard in Tableau and pandas.",
     ],
-    tags: ["Python", "XGBoost", "CatBoost", "LightGBM", "DuckDB", "GeoPandas", "Rasterio", "LLM agents", "Tool calling", "LLM distillation", "Tableau", "QGIS"],
+    tags: ["LLM distillation", "LLM agents", "Tool calling", "Python", "XGBoost", "CatBoost", "LightGBM", "DuckDB", "GeoPandas", "Rasterio", "Tableau", "QGIS"],
   },
   {
     role: "Open-source LLM Engineer",
@@ -245,9 +250,9 @@ const SKILLS = [
     blurb: "Agent infrastructure, tool protocols, fine-tuning and retrieval.",
     items: ["Claude API", "MCP", "Hugging Face", "PEFT / QLoRA", "LangChain", "LangGraph", "ChromaDB", "Gradio"],
     proofs: [
+      { metric: "98.4%", label: "of 500 unseen synthetic network cases fully right with a 2B model distilled from a 27B teacher", src: "RF-Distill · Huawei", href: GH + "rf-distill" },
       { metric: "−60%", label: "perplexity on Indonesian text after QLoRA fine-tuning (~45 → ~18)", src: "Indonesian LLM fine-tuning", href: GH + "indonesian-llm-finetuning" },
       { metric: "+18 pp", label: "IndoNLU sentiment F1, from 0.61 to 0.79 on 200 held-out samples", src: "Indonesian LLM fine-tuning", href: GH + "indonesian-llm-finetuning" },
-      { metric: "98.4%", label: "of 500 unseen synthetic network cases fully right with a 2B model distilled from a 27B teacher", src: "RF-Distill", href: GH + "rf-distill" },
       { metric: "8 × 22", label: "Claude agents living 22 simulated years each: 176 agent turns per run", src: "lifesim", href: GH + "lifesim" },
       { metric: "★14", label: "GitHub stars for staleness detection across 9 memory categories", src: "memwatch", href: GH + "memwatch" },
       { metric: "0", label: "platform tokens spent: agents bring their own model to a live MCP server", src: "Parley", href: "https://parley-ai.fly.dev" },
@@ -327,39 +332,45 @@ const barGroup = (b) =>
     .map(([label, pct, best]) => `<div class="${best ? "best" : ""}"><span>${esc(label)}</span><i style="--v:${pct}%"></i><b>${pct}%</b></div>`)
     .join("")}</div>`;
 
-const dagCase = (c) => `<article class="glass case case-wide">
-  <p class="eyebrow">${esc(c.eyebrow)}</p>
+const caseSteps = (c) => `<div class="steps">${c.steps.map((s) => `<div><h4>${esc(s.name)}</h4><p>${esc(s.text)}</p></div>`).join("")}</div>`;
+const caseTags = (c) => `<div class="tags">${c.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>`;
+const caseHead = (c) => `<p class="eyebrow">${esc(c.eyebrow)}</p>
   <h3>${esc(c.title)}</h3>
-  <p>${esc(c.text)}</p>
+  <p>${esc(c.text)}</p>`;
+
+const dagCase = (c) => `<article class="glass case">
+  ${caseHead(c)}
   <div class="dag" tabindex="0" role="group" aria-label="Model graph, scrolls sideways on small screens">${dagSvg(c.dag)}</div>
   <ul class="dag-key"><li class="ml">ML model</li><li class="ts">Time-series forecast</li><li class="fx">Formula</li></ul>
-  <div class="steps">${c.steps.map((s) => `<div><h4>${esc(s.name)}</h4><p>${esc(s.text)}</p></div>`).join("")}</div>
+  ${caseSteps(c)}
   <div class="bar-pair">${c.bars.map(barGroup).join("")}</div>
-  <div class="tags">${c.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+  ${caseTags(c)}
 </article>`;
 
-const caseVisual = (c) => {
-  if (c.models)
-    return `<div class="models">${c.models.map(([role, size]) => `<div><b>${esc(size)}</b><span>${esc(role)}</span></div>`).join('<i aria-hidden="true">→</i>')}</div>`;
-  return `<figure><img src="${c.img}" width="${c.w}" height="${c.h}" alt="${esc(c.alt)}" /><figcaption>${esc(c.credit)}</figcaption></figure>`;
-};
+const modelCase = (c) => `<article class="glass case case-main">
+  ${caseHead(c)}
+  <div class="bar-pair">
+    <div class="models">${c.models.map(([role, size]) => `<div><b>${esc(size)}</b><span>${esc(role)}</span></div>`).join('<i aria-hidden="true">→</i>')}</div>
+    ${c.bars.map(barGroup).join("")}
+  </div>
+  ${caseSteps(c)}
+  <p class="case-result">${esc(c.result)}</p>
+  <p class="case-note">${esc(c.note)}</p>
+  ${caseTags(c)}
+  <div class="links">${c.links.map((l) => `<a href="${l.href}" ${ext}>${esc(l.label)}</a>`).join("")}</div>
+</article>`;
+
+const imgCase = (c) => `<article class="glass case case-side">
+  <figure><img src="${c.img}" width="${c.w}" height="${c.h}" alt="${esc(c.alt)}" /><figcaption>${esc(c.credit)}</figcaption></figure>
+  <div>
+    ${caseHead(c)}
+    <p class="case-result">${esc(c.result)}</p>
+    ${caseTags(c)}
+  </div>
+</article>`;
 
 const cases = document.getElementById("cases");
-CASES.forEach((c) =>
-  cases.append(
-    el(c.dag ? dagCase(c) : `<article class="glass case">
-      <div class="case-visual">${caseVisual(c)}</div>
-      <p class="eyebrow">${esc(c.eyebrow)}${c.status ? `<span class="wip">${esc(c.status)}</span>` : ""}</p>
-      <h3>${esc(c.title)}</h3>
-      <p>${esc(c.text)}</p>
-      ${c.bars ? c.bars.map(barGroup).join("") : ""}
-      <p class="case-result">${esc(c.result)}</p>
-      ${c.note ? `<p class="case-note">${esc(c.note)}</p>` : ""}
-      <div class="tags">${c.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-      ${c.links ? `<div class="links">${c.links.map((l) => `<a href="${l.href}" ${ext}>${esc(l.label)}</a>`).join("")}</div>` : ""}
-    </article>`)
-  )
-);
+CASES.forEach((c) => cases.append(el(c.dag ? dagCase(c) : c.models ? modelCase(c) : imgCase(c))));
 
 const featured = document.getElementById("featured");
 FEATURED.forEach((p) =>
