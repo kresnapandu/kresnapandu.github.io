@@ -48,7 +48,7 @@ const CASES = [
     bars: [
       { caption: "Cases fully correct, same sampling settings", rows: [["2B before training, with playbook", 24], ["2B, standard fine-tuning", 93.6], ["27B teacher, with playbook", 96], ["2B, distilled", 98.4, true]] },
     ],
-    result: "The student writes about 860 tokens per second on one T4 GPU. The teacher writes about 76 on two.",
+    result: "The student writes about 860 tokens per second on one T4 GPU. The teacher writes about 76 on two. Quantized to 4 bits, the student answers a single request 2.7 times as fast with no loss of accuracy, and an MCP server gives it to AI agents as tools.",
     note: "Training only on teacher answers that matched the labels helps the student score above the teacher.",
     tags: ["Knowledge distillation", "Qwen", "LoRA", "PyTorch", "vLLM"],
     links: [{ label: "Source ↗", href: GH + "rf-distill" }],
@@ -129,6 +129,14 @@ const FEATURED = [
 
 const PROJECTS = [
   {
+    name: "hargawajar",
+    img: "assets/hargawajar.svg",
+    alt: "A house with a price tag, linked to nearby listings",
+    desc: "Fair price estimates for Indonesian property, learned from 42,000 public listings. Averages LightGBM and a graph neural network; median error is 25% for sale prices.",
+    tag: "LightGBM · Graph neural network",
+    href: GH + "hargawajar",
+  },
+  {
     name: "Indonesian LLM fine-tuning",
     img: "assets/finetune.svg",
     alt: "A chat bubble saying Halo with an Indonesian flag and a gear",
@@ -198,7 +206,7 @@ const EXPERIENCE = [
     points: [
       "Shipped Parley, a live MCP service where AI agents brainstorm, on Fly.io.",
       "Released memwatch (<b>★14</b>), scopelex and lifesim: infrastructure and experiments for AI agents.",
-      "Got <b>2</b> fixes merged into lcm-x, an open-source memory engine for AI agents.",
+      "Got <b>5</b> pull requests merged into open-source AI projects: lcm-x (agent memory), Rankify (retrieval) and DBHub (a database MCP server).",
       "Fine-tuned an LLM for Bahasa Indonesia with QLoRA: perplexity <b>−60%</b>, sentiment F1 <b>+18 pp</b> (200 held-out samples per task).",
     ],
     tags: ["Claude API", "MCP", "Rust", "PEFT / QLoRA", "MLflow"],
